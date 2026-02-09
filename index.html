@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roadside Assist PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body>
+
+    <!-- Sticky Blur Header -->
+    <header class="app-header">
+        <div class="logo">
+            <i data-lucide="shield-check"></i>
+            <span>AutoGuard</span>
+        </div>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=Driver&background=random" alt="User">
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- HOME VIEW -->
+        <section id="home" class="view active">
+            <div class="hero-card">
+                <h2>Hello, Driver</h2>
+                <p>We've got your back on the road.</p>
+                <div class="status-indicator">
+                    <span class="pulse"></span> Active Coverage
+                </div>
+            </div>
+
+            <div class="section-title">Quick Services</div>
+            <div class="action-grid">
+                <button class="action-item" onclick="navigate('towing-page')">
+                    <div class="icon-wrap red"><i data-lucide="truck"></i></div>
+                    <span>Towing</span>
+                </button>
+                <button class="action-item" onclick="navigate('maintenance-page')">
+                    <div class="icon-wrap orange"><i data-lucide="wrench"></i></div>
+                    <span>Repair</span>
+                </button>
+                <button class="action-item" onclick="navigate('wash-page')">
+                    <div class="icon-wrap blue"><i data-lucide="droplets"></i></div>
+                    <span>Car Wash</span>
+                </button>
+                <button class="action-item" onclick="navigate('fuel-page')">
+                    <div class="icon-wrap yellow"><i data-lucide="fuel"></i></div>
+                    <span>Fuel</span>
+                </button>
+            </div>
+
+            <div class="promo-banner">
+                <div class="promo-text">
+                    <h3>Winter Checkup</h3>
+                    <p>50% off comprehensive inspection</p>
+                </div>
+                <i data-lucide="snowflake" class="promo-icon"></i>
+            </div>
+        </section>
+
+        <!-- TOWING VIEW -->
+        <section id="towing-page" class="view">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigate('home')"><i data-lucide="chevron-left"></i></button>
+                <h2>Emergency Towing</h2>
+            </div>
+            <div class="feature-content">
+                <div class="map-container">
+                    <div class="pulse-ring"></div>
+                    <i data-lucide="map-pin" class="map-marker"></i>
+                    <p>Locating vehicle...</p>
+                </div>
+                <div class="service-details">
+                    <h3>Select Truck Type</h3>
+                    <div class="option-list">
+                        <label class="radio-card selected" onclick="selectRadio(this)">
+                            <input type="radio" name="tow" checked>
+                            <div class="radio-info">
+                                <span>Flatbed Truck</span>
+                                <small>Best for AWD/4WD</small>
+                            </div>
+                            <span class="price">$120</span>
+                        </label>
+                        <label class="radio-card" onclick="selectRadio(this)">
+                            <input type="radio" name="tow">
+                            <div class="radio-info">
+                                <span>Wheel-Lift</span>
+                                <small>Standard towing</small>
+                            </div>
+                            <span class="price">$95</span>
+                        </label>
+                    </div>
+                    <button class="confirm-btn" onclick="processOrder('Towing')">
+                        <span>Request Tow Truck</span>
+                        <div class="spinner"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAINTENANCE VIEW -->
+        <section id="maintenance-page" class="view">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigate('home')"><i data-lucide="chevron-left"></i></button>
+                <h2>Oil & Repair</h2>
+            </div>
+            <div class="feature-content">
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-info">
+                            <h4>Synthetic Oil Change</h4>
+                            <p>Includes filter replacement</p>
+                        </div>
+                        <div class="service-action">
+                            <span class="price">$85</span>
+                            <button class="add-btn" onclick="toggleService(this)"><i data-lucide="plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <h4>Tire Rotation</h4>
+                            <p>All 4 wheels + pressure check</p>
+                        </div>
+                        <div class="service-action">
+                            <span class="price">$40</span>
+                            <button class="add-btn" onclick="toggleService(this)"><i data-lucide="plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <h4>Battery Replacement</h4>
+                            <p>Premium AGM Battery</p>
+                        </div>
+                        <div class="service-action">
+                            <span class="price">$200</span>
+                            <button class="add-btn" onclick="toggleService(this)"><i data-lucide="plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <button class="confirm-btn" onclick="processOrder('Maintenance')">
+                    <span>Schedule Service</span>
+                    <div class="spinner"></div>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- WASH VIEW -->
+        <section id="wash-page" class="view">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigate('home')"><i data-lucide="chevron-left"></i></button>
+                <h2>Home Car Wash</h2>
+            </div>
+            <div class="feature-content">
+                <div class="card-large">
+                    <h3>Select Package</h3>
+                    <div class="package-selector">
+                        <div class="package-item" onclick="selectPackage(this)">
+                            <div class="pkg-header">
+                                <span>Express</span>
+                                <strong>$25</strong>
+                            </div>
+                            <ul>
+                                <li><i data-lucide="check"></i> Exterior Wash</li>
+                                <li><i data-lucide="check"></i> Tire Shine</li>
+                            </ul>
+                        </div>
+                        <div class="package-item active" onclick="selectPackage(this)">
+                            <div class="pkg-header">
+                                <span>Premium</span>
+                                <strong>$55</strong>
+                            </div>
+                            <ul>
+                                <li><i data-lucide="check"></i> Exterior Wash & Wax</li>
+                                <li><i data-lucide="check"></i> Interior Vacuum</li>
+                                <li><i data-lucide="check"></i> Window Cleaning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Enter House Number / Street" class="input-field">
+                </div>
+                <button class="confirm-btn" onclick="processOrder('Car Wash')">
+                    <span>Book Washer</span>
+                    <div class="spinner"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- FUEL VIEW -->
+        <section id="fuel-page" class="view">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigate('home')"><i data-lucide="chevron-left"></i></button>
+                <h2>Fuel Delivery</h2>
+            </div>
+            <div class="feature-content">
+                <div class="card-large">
+                    <h3>Fuel Type</h3>
+                    <select class="input-field">
+                        <option>Regular (87)</option>
+                        <option>Plus (89)</option>
+                        <option>Premium (91/93)</option>
+                        <option>Diesel</option>
+                    </select>
+
+                    <h3>Quantity</h3>
+                    <div class="range-slider">
+                        <input type="range" min="1" max="50" value="10" oninput="updateFuelDisplay(this.value)">
+                        <div class="fuel-display"><span id="fuel-val">10</span> Gallons</div>
+                    </div>
+                </div>
+                <button class="confirm-btn" onclick="processOrder('Fuel')">
+                    <span>Order Fuel</span>
+                    <div class="spinner"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ACTIVITY VIEW -->
+        <section id="activity-page" class="view">
+            <div class="page-header">
+                <h2>Recent Activity</h2>
+            </div>
+            <div class="feature-content" id="activity-list">
+                <!-- Content injected by JS -->
+                <div class="empty-state">
+                    <i data-lucide="clipboard-list"></i>
+                    <p>No recent activity</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="profile-page" class="view">
+            <div class="page-header">
+                <h2>My Profile</h2>
+            </div>
+            <div class="feature-content">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img id="profile-img" src="https://ui-avatars.com/api/?name=Driver&background=random"
+                            alt="User">
+                        <button class="edit-btn" onclick="toggleEditProfile()"><i data-lucide="edit-3"></i></button>
+                    </div>
+                    <div class="profile-info-display">
+                        <h3 id="display-name">Driver</h3>
+                        <p id="display-vehicle">Unknown Vehicle</p>
+                        <p id="display-phone">No Phone Linked</p>
+                    </div>
+                    <div class="profile-edit-form hidden">
+                        <label>Name</label>
+                        <input type="text" id="edit-name" class="input-field" value="Driver">
+                        <label>Vehicle Model</label>
+                        <input type="text" id="edit-vehicle" class="input-field" placeholder="e.g. Toyota Camry">
+                        <label>Phone</label>
+                        <input type="tel" id="edit-phone" class="input-field" placeholder="555-0123">
+                        <button class="confirm-btn" onclick="saveProfile()">Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="settings-list">
+                    <button class="setting-item" onclick="requestNotificationPermission()">
+                        <div class="setting-label">
+                            <i data-lucide="bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <button class="setting-item" onclick="navigate('payment-page')">
+                        <div class="setting-label">
+                            <i data-lucide="credit-card"></i>
+                            <span>Payment Methods</span>
+                        </div>
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <button class="setting-item" onclick="clearHistory()">
+                        <div class="setting-label">
+                            <i data-lucide="trash-2"></i>
+                            <span>Clear History</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAYMENT VIEW -->
+        <section id="payment-page" class="view">
+            <div class="page-header">
+                <button class="back-btn" onclick="navigate('profile-page')"><i data-lucide="chevron-left"></i></button>
+                <h2>Payment Methods</h2>
+            </div>
+            <div class="feature-content">
+                <div id="card-list" class="card-list">
+                    <!-- Injected by JS -->
+                </div>
+
+                <button class="dashed-btn" onclick="toggleAddCard()">
+                    <i data-lucide="plus"></i> Add New Card
+                </button>
+
+                <div id="add-card-form" class="add-card-form hidden">
+                    <h3>Add New Card</h3>
+                    <div class="card-preview">
+                        <div class="card-chip"></div>
+                        <div class="card-number">•••• •••• •••• ••••</div>
+                        <div class="card-name">DRIVER NAME</div>
+                        <div class="card-expiry">MM/YY</div>
+                        <div class="card-logo">VISA</div>
+                    </div>
+
+                    <input type="text" id="card-num-input" placeholder="Card Number" class="input-field" maxlength="19"
+                        oninput="updateCardPreview()">
+                    <div class="row">
+                        <input type="text" id="card-expiry-input" placeholder="MM/YY" class="input-field" maxlength="5"
+                            oninput="updateCardPreview()">
+                        <input type="text" id="card-cvc-input" placeholder="CVC" class="input-field" maxlength="3">
+                    </div>
+                    <input type="text" id="card-name-input" placeholder="Cardholder Name" class="input-field"
+                        oninput="updateCardPreview()">
+
+                    <button class="confirm-btn" onclick="saveNewCard()">Save Card</button>
+                    <button class="secondary-btn" onclick="toggleAddCard()" style="margin-top: 10px;">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOS VIEW (Overlay) -->
+        <section id="sos-page" class="view overlay-view">
+            <div class="sos-container">
+                <div class="sos-btn-large">SOS</div>
+                <h3>Emergency Assistance</h3>
+                <p>Hold for 3 seconds to call 911 and alert emergency contacts.</p>
+                <div id="sos-loc-status" class="loc-status"></div>
+                <button class="secondary-btn" onclick="navigate('home')">Cancel</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="navigate('home')">
+            <i data-lucide="home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="navigate('activity-page')">
+            <i data-lucide="clock"></i>
+            <span>Activity</span>
+        </button>
+        <button class="nav-item sos-trigger" onclick="navigate('sos-page')">
+            <div class="sos-circle">SOS</div>
+        </button>
+        <button class="nav-item" onclick="navigate('maintenance-page')">
+            <i data-lucide="calendar"></i>
+            <span>Book</span>
+        </button>
+        <button class="nav-item" onclick="navigate('profile-page')">
+            <i data-lucide="user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <div id="toast" class="toast hidden">Request Confirmed!</div>
+
+    <script src="sw.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
